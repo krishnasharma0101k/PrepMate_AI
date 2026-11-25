@@ -13,6 +13,7 @@ import InterviewStart from "./pages/InterviewStart";
 import InterviewPage from "./pages/InterviewPage";
 import InterviewReport from "./pages/InterviewReport";
 import { wakeServices } from "./utils/wakeServices";
+import Roadmap from "./pages/Roadmap";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -95,6 +96,10 @@ function App() {
 
          <Route path="/interview/:id/report" element={
         user? <InterviewReport user={user}  setUser={setUser}/>: <Navigate to="/" replace/>} />
+
+        <Route path="/roadmap" element={
+        user? <Roadmap user={user}  setUser={setUser}/>: <Navigate to="/" replace/>} />
+
     </Routes>
   );
 }
