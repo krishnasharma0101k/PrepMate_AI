@@ -14,6 +14,7 @@ import { BsRocketTakeoff } from "react-icons/bs";
 import { useCoins } from "../api/user.api";
 import { useSelector } from "react-redux";
 import api from "../utils/axios";
+import RoadmapResult from "../components/roadmap/RoadmapResult";
 
 const PACKAGE_OPTIONS = ["10 LPA", "15 LPA", "20 LPA", "30 LPA", "40 LPA"];
 function Roadmap({ user, setUser }) {
@@ -179,7 +180,10 @@ function Roadmap({ user, setUser }) {
                 </div>
               </motion.div>
             ) : (
-              <></>
+              <RoadmapResult
+              roadmap={roadmap}
+              onClear={()=>setRoadmap(null)}
+              />
             )}
           </AnimatePresence>
         </div>
