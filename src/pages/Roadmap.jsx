@@ -32,33 +32,31 @@ function Roadmap({ user, setUser }) {
   const { resume } = useSelector((state) => state.resume);
 
   useEffect(() => {
-    const getAllRoadmaps = async () => {
-      setHistoryLoading(true);
-      try {
-        const response = await api.get("api/roadmap/all");
-        console.log(response.data);
-        setHistory(response.data.data);
-        setHistoryLoading(false);
-      } catch (error) {
-        console.log(error);
-        setHistoryLoading(false);
-      }
-    };
-
     getAllRoadmaps();
   }, []);
 
-  const getInterviewById = async (id) => {
+  const getAllRoadmaps = async () => {
+    setHistoryLoading(true);
     try {
-      const response = await api.get(`/api/roadmap/${id}`)
+      const response = await api.get("api/roadmap/all");
       console.log(response.data);
-      setRoadmap(response.data.data)
-      
+      setHistory(response.data.data);
+      setHistoryLoading(false);
     } catch (error) {
       console.log(error);
-      
+      setHistoryLoading(false);
     }
-  }
+  };
+
+  const getRoadmapById = async (id) => {
+    try {
+      const response = await api.get(`/api/roadmap/${id}`);
+      console.log(response.data);
+      setRoadmap(response.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const handleGenerate = async () => {
     if (!role.trim() || loading) return;
@@ -89,7 +87,9 @@ function Roadmap({ user, setUser }) {
       });
 
       setRoadmap(response.data.data);
+      getAllRoadmaps();
       setLoading(false);
+
     } catch (error) {
       console.error("Failed to generate roadmap:", error);
       setError(
@@ -181,8 +181,8 @@ function Roadmap({ user, setUser }) {
               </motion.div>
             ) : (
               <RoadmapResult
-              roadmap={roadmap}
-              onClear={()=>setRoadmap(null)}
+                roadmap={roadmap}
+                onClear={() => setRoadmap(null)}
               />
             )}
           </AnimatePresence>
@@ -357,9 +357,9 @@ function Roadmap({ user, setUser }) {
                   history.map((h, i) => (
                     <button
                       key={i}
-                      onClick={()=>{
-                        getInterviewById(h._id)
-                        setHistoryOpen(false)
+                      onClick={() => {
+                        getRoadmapById(h._id);
+                        setHistoryOpen(false);
                       }}
                       className="relative overflow-hidden text-left p-4 rounded-xl bg-[#000]/90 border border-white/10"
                     >
