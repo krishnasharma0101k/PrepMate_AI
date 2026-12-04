@@ -3,6 +3,7 @@ const SERVICES = [
   import.meta.env.VITE_RESUME_URL,
   import.meta.env.VITE_INTERVIEW_URL,
   import.meta.env.VITE_ROADMAP_URL,
+  import.meta.env.VITE_BILLING_URL,
 ].filter(Boolean)
 
 export const wakeServices = () => {
