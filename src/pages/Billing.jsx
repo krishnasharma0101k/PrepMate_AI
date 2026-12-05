@@ -6,7 +6,6 @@ import { GiTwoCoins } from "react-icons/gi";
 import PricingCard from "../components/PricingCard";
 import api from "../utils/axios";
 
-// const navigate = useNavigate();
 const plan = [
   {
     title: "Free",
@@ -38,42 +37,55 @@ const plan = [
   },
 ];
 
-
 function Billing({ user, setUser }) {
   const [showMenu, setShowMenu] = useState(false);
+  const navigate = useNavigate();
   const handlePayment = async (plan) => {
-    
-    if(plan.disabled)return;
+    if (plan.disabled) return;
 
     try {
-      const result = await api.post("/api/billing/create", 
-        {planId:plan.title.toLowerCase()})
-        const options = {
-          key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-          amount: result.data.order.amount,
-          currency: result.data.order.currency,
-          name: "PrepMate Ai",
-          description: `${plan.title} - ${plan.coins} Interview Coins`,
-          order_id: result.data.order.id,
+      const result = await api.post("/api/billing/create", {
+        planId: plan.title.toLowerCase(),
+      });
 
-          handler: async function (response) {
-            console.log(response);
-            
-          },
+      const options = {
+        key: result.data.key || import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: result.data.order.amount,
+        currency: result.data.order.currency,
+        name: "PrepMate Ai",
+        description: `${plan.title} - ${plan.coins} Interview Coins`,
+        order_id: result.data.order.id,
 
-          theme: {
-            color: "#000000"
+        handler: async function (response) {
+          try {
+            const res = await api.post("/api/billing/verify", response);
+
+            setUser((prev) => ({
+              ...prev,
+              interviewCoin: res.data.interviewCoin ?? prev?.interviewCoin,
+            }));
+
+            alert("Payment successful! Coins added.");
+            navigate("/dashboard");
+          } catch (error) {
+            console.error(error);
+            alert(
+              error.response?.data?.message || "Payment verification failed",
+            );
           }
-        }
-        const razorpay = new window.Razorpay(options)
-        razorpay.open()
+        },
 
+        theme: {
+          color: "#000000",
+        },
+      };
+      console.log("options.key:", options.key);
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
     } catch (error) {
       console.log(error);
-      
-       
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#0A0A0A]">
@@ -175,9 +187,11 @@ function Billing({ user, setUser }) {
 
         <div className="mt-8 grid place-items-center gap-3 md:grid-cols-2">
           {plan.map((plan) => (
-            <PricingCard 
-            key={plan.title} {...plan}
-            onBuy={()=>handlePayment(plan)}/>
+            <PricingCard
+              key={plan.title}
+              {...plan}
+              onBuy={() => handlePayment(plan)}
+            />
           ))}
         </div>
       </div>
