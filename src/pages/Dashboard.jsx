@@ -56,7 +56,7 @@ function Dashboard({ user, setUser }) {
     <div className="bg-white min-h-screen text-[#0A0A0A] font-sans flex">
       <Sidebar
         user={user}
-        onNweInterview={() => navigate("/interview")}
+        onNewInerview={() => navigate("/interview")}
         onLogout={handelLogout}
         SidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
