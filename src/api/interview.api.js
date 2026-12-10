@@ -43,7 +43,7 @@ export const submitAnswer = async (data) => {
 export const getAllInterviews = async () => {
     try {
         const response = await api.get(`/api/interview/all` )
-        console.log(response.data);
+        // console.log(response.data);
         
         return response.data
 
